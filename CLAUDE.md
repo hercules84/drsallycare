@@ -12,6 +12,7 @@ Owner of the work: Dr. Saleem Andraws (dr.saleemo@gmail.com), who builds and mai
 
 ## How the site is built
 - Static HTML/CSS/JS. Arabic source pages at the root; Kurdish `/ku/` and English `/en/` copies are GENERATED: edit the Arabic/source pages or `tools/articles.json`, then run `node tools/build-articles.mjs` (it also runs `tools/build-langs.mjs`, rebuilds `learn/`, `assets/articles-data.js`, `sitemap.xml`) and commit the output.
+- Then run `tools/prerender.mjs` (needs jsdom outside the repo: `npm install --prefix /tmp/prerender jsdom@26`, then `PRERENDER_MODULES=/tmp/prerender node tools/prerender.mjs`). It writes each page's text, links and per-language title into the HTML, so Google, link previews and AI readers see the real content (the scripts still run). Without it, /ku/ and /en/ pages would carry Arabic text and titles in their HTML.
 - Shared header/footer/language switch: `assets/site.js`; topic pages: `assets/topic.js`; styles `assets/site.css`. After changing CSS/JS, bump the `?v=` number on asset links in every page.
 - Stories: `functions/api/stories.js` (public GET/POST, posts saved as pending), `functions/api/admin/*` (access code). Nothing is published without Dr. Sally's approval.
 

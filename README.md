@@ -5,6 +5,7 @@ Static site for Dr. Sally Rizqo (child & adolescent mental health, online). Clou
 ## Structure
 - `index.html` home, `autism/`, `adhd/`, `adolescence/` topic pages (Families / Teachers / Researchers), `play/` games
 - `learn/` guides hub and one page per article. Articles are written in `tools/articles.json`; run `node tools/build-articles.mjs` to regenerate `learn/`, `assets/articles-data.js` and `sitemap.xml` (commit the output).
+- After any build, run `tools/prerender.mjs` (see CLAUDE.md) so every page has its text, links and title in plain HTML for search engines and link previews.
 - `assets/site.js` shared header, footer, language switch (ar / ku / en), WhatsApp number setting
 - `assets/topic.js` topic page template, `assets/site.css` styles, `assets/logo-mark.png` logo mask
 
